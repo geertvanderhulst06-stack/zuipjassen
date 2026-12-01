@@ -408,6 +408,12 @@
   </div>
 </dialog>
 
+<dialog id="tipDlg" aria-labelledby="tipTitle">
+  <p id="tipTitle"><strong>Voeg toe op je homescreen op Apple!</strong></p>
+  <p>Open met Safari → drie puntjes → deel → zet op beginscherm</p>
+  <button type="button" class="primary" id="tipOk">OK</button>
+</dialog>
+
 <dialog id="alertDlg" aria-labelledby="alertMsg">
   <div id="alertMsg"></div>
   <button type="button" class="primary" id="alertOk">OK</button>
@@ -522,10 +528,10 @@
   // Uitzondering: bij een mislukt pit-bod vervalt de natbak (alleen halve liter, eventueel + takbak).
   var TAK_LENGTH = 4; // 1 tak = 4 handjes (rondes)
 
-  // Te slap bod voor pit: troef 80 of 90, sans 70 of 80.
+  // Te slap bod voor pit: troef 80, 90 of 100, sans 70 of 80.
   function isWeakBid(r) {
     if (typeof r.bid !== 'number') return false;
-    return r.sans ? (r.bid === 70 || r.bid === 80) : (r.bid === 80 || r.bid === 90);
+    return r.sans ? (r.bid === 70 || r.bid === 80) : (r.bid === 80 || r.bid === 90 || r.bid === 100);
   }
   function roundEvents(rounds, opts) {
     var ev = [{ bak: 0, liter: 0, halve: 0, homo: 0 }, { bak: 0, liter: 0, halve: 0, homo: 0 }];
@@ -544,7 +550,7 @@
     // Pit geboden maar niet gehaald: het biedende team trekt altijd een halve liter.
     if (pitBid && !pitMade) ev[last.player].halve++;
 
-    // Homoliter: pit gehaald met een te slap bod (troef 80 of 90, sans 70 of 80). Het biedende team trekt
+    // Homoliter: pit gehaald met een te slap bod (troef 80, 90 of 100, sans 70 of 80). Het biedende team trekt
     // een liter. Geldt altijd (normaal jassen en zuipjassen), staat los van alle tickboxen en alle
     // andere regels, en komt er dus bovenop (bijv. op de takbak of de pitliter van de tegenpartij).
     if (pitMade && isWeakBid(last)) ev[last.player].homo++;
@@ -1043,10 +1049,26 @@
     clearForm();
     render();
   }
-  $('newGame').addEventListener('click', function () {
+  function newGameClicked() {
     if (!state.rounds.length) { resetGame(); return; }
     ask('Nieuw spel starten? De huidige stand wordt gewist.', resetGame);
+  }
+  // De eerste keer dat er op 'Nieuw spel' wordt gedrukt: eenmalig een tip over het homescreen.
+  var TIP_KEY = 'klaverjas-homescreen-tip-v1';
+  var tipDlg = $('tipDlg');
+  var tipSeen = false;
+  try { tipSeen = localStorage.getItem(TIP_KEY) === '1'; } catch (e) { /* negeren */ }
+  $('newGame').addEventListener('click', function () {
+    if (tipSeen || typeof tipDlg.showModal !== 'function') { newGameClicked(); return; }
+    tipSeen = true;
+    try { localStorage.setItem(TIP_KEY, '1'); } catch (e) { /* negeren */ }
+    tipDlg.showModal();
   });
+  $('tipOk').addEventListener('click', function () {
+    tipDlg.close();
+    newGameClicked();
+  });
+  tipDlg.addEventListener('cancel', function () { newGameClicked(); });
 
   [0, 1].forEach(function (i) {
     $('name' + i).addEventListener('input', function (e) {
