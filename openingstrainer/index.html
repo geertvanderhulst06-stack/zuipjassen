@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Openingstrainer</title>
+<meta name="description" content="Oefen je eerste dorpen en straten voor Catan en zie meteen wat beter kon.">
+<meta name="theme-color" content="#103550">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Opening">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/alegreya-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alegreya-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <img class="logo" src="icons/icon.svg" alt="" width="36" height="36">
+    <h1>Openingstrainer</h1>
+    <button type="button" class="round" data-action="help" aria-label="Zo werkt het">?</button>
+    <button type="button" class="round" data-action="settings" aria-label="Instellingen">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </header>
+
+  <section class="series" aria-label="Je reeks">
+    <button type="button" class="series-stats" data-action="stats">
+      <span class="stat"><span>Dorpen</span><b id="stat-s">–</b></span>
+      <span class="stat"><span>Straten</span><b id="stat-r">–</b></span>
+      <span class="stat total"><span>Totaal</span><b id="stat-all">–</b></span>
+      <span class="series-count" id="stat-n">nog geen zetten</span>
+      <span class="sr">. Bekijk je reeks</span>
+    </button>
+    <button type="button" class="btn reset" data-action="reset">Reset reeks</button>
+  </section>
+
+  <ol id="turns" class="turns" aria-label="Beurtvolgorde"></ol>
+
+  <main class="stage">
+    <svg id="board" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Spelbord"></svg>
+    <div id="clock" class="clock" role="timer" aria-label="Bedenktijd" hidden>
+      <b id="clock-text"></b>
+      <span class="clock-track"><span id="clock-fill"></span></span>
+    </div>
+    <p class="board-code">Bord <span id="code"></span></p>
+  </main>
+
+  <aside class="side">
+    <div class="paper" id="panel">
+      <div id="prompt" aria-live="polite"></div>
+      <div id="detail"></div>
+    </div>
+    <div id="actions" class="actions"></div>
+  </aside>
+</div>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 id="sheet-title">Instellingen</h2>
+      <button type="button" class="round dark" data-action="close" aria-label="Sluiten">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="sheet-body" class="sheet-body"></div>
+  </div>
+</dialog>
+
+<dialog id="confirm" class="confirm" aria-labelledby="confirm-title">
+  <div class="confirm-inner">
+    <h2 id="confirm-title">Reeks resetten?</h2>
+    <p id="confirm-text"></p>
+    <div class="row end">
+      <button type="button" class="btn" data-action="reset-no" autofocus>Annuleer</button>
+      <button type="button" class="btn danger" data-action="reset-yes">Reset reeks</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">Zet JavaScript aan om te kunnen oefenen.</p></noscript>
+
+<script src="js/rng.js?v=1"></script>
+<script src="js/board.js?v=1"></script>
+<script src="js/engine.js?v=1"></script>
+<script src="js/feedback.js?v=1"></script>
+<script src="js/game.js?v=1"></script>
+<script src="js/art.js?v=1"></script>
+<script src="js/render.js?v=1"></script>
+<script src="js/ui.js?v=1"></script>
+</body>
+</html>

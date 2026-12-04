@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#3f8fbf"/><stop offset="1" stop-color="#103550"/></linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#f6d564"/><stop offset="1" stop-color="#cf9422"/></linearGradient>
+    <clipPath id="hex"><polygon points="256,66 420,161 420,351 256,446 92,351 92,161"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="url(#sea)"/>
+  <polygon points="256,42 441,149 441,363 256,470 71,363 71,149" fill="#ecd9a6" stroke="#0a2538" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="256,66 420,161 420,351 256,446 92,351 92,161" fill="url(#land)"/>
+  <g clip-path="url(#hex)" fill="none" stroke="#a97412" stroke-width="9" opacity=".55">
+    <path d="M60 340 Q256 290 460 340"/><path d="M60 378 Q256 328 460 378"/><path d="M60 416 Q256 366 460 416"/><path d="M60 454 Q256 404 460 454"/>
+  </g>
+  <ellipse cx="275" cy="352" rx="122" ry="24" fill="#3b2604" opacity=".35"/>
+  <path d="M162 346 V226 L256 136 L350 226 V346 Z" fill="#c9362c" stroke="#20150b" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M286 169 L344 224 V340 H286 Z" fill="#000" opacity=".2"/>
+  <path d="M140 235 L256 124 L372 235 L350 258 L256 168 L162 258 Z" fill="#8a1d16" stroke="#20150b" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="224" y="264" width="52" height="80" rx="7" fill="#1b0e04" opacity=".45"/>
+  <path d="M184 242 V324" stroke="#ee7a6e" stroke-width="12" stroke-linecap="round"/>
+</svg>
